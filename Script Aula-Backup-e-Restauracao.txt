@@ -1,0 +1,49 @@
+-- Criação do banco de dados
+CREATE DATABASE IF NOT EXISTS tech_security_db;
+USE tech_security_db;
+
+-- Remoção de tabelas anteriores
+DROP TABLE IF EXISTS transacoes;
+DROP TABLE IF EXISTS clientes;
+
+-- Tabela de clientes
+CREATE TABLE clientes (
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ nome VARCHAR(100) NOT NULL,
+ email VARCHAR(100) NOT NULL,
+ telefone VARCHAR(20),
+ cidade VARCHAR(80)
+);
+
+-- Tabela de transações
+CREATE TABLE transacoes (
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ cliente_id INT NOT NULL,
+ descricao VARCHAR(150) NOT NULL,
+ valor DECIMAL(10,2) NOT NULL,
+ data_transacao DATE NOT NULL,
+ tipo VARCHAR(30) NOT NULL,
+ FOREIGN KEY (cliente_id) REFERENCES clientes(id)
+);
+-- Inserção de clientes
+INSERT INTO clientes (nome, email, telefone, cidade) VALUES
+('Ana Souza', 'ana.souza@email.com', '(11) 98888-1111', 'São Paulo'),
+('Bruno Lima', 'bruno.lima@email.com', '(11) 97777-2222', 'Osasco'),
+('Carla Mendes', 'carla.mendes@email.com', '(11) 96666-3333', 'Barueri'),
+('Diego Santos', 'diego.santos@email.com', '(11) 95555-4444', 'São Paulo'),
+('Fernanda Rocha', 'fernanda.rocha@email.com', '(11) 94444-5555', 'Carapicuíba');
+
+-- Inserção de transações
+INSERT INTO transacoes (cliente_id, descricao, valor, data_transacao, tipo) VALUES
+(1, 'Compra de software antivírus empresarial', 350.00, '2026-05-01', 'compra'),
+(1, 'Renovação de licença de segurança', 180.00, '2026-05-03', 'compra'),
+(2, 'Consultoria de segurança da informação', 750.00, '2026-05-04', 'serviço'),
+(3, 'Instalação de firewall corporativo', 1200.00, '2026-05-05', 'serviço'),
+(4, 'Monitoramento mensal de rede', 450.00, '2026-05-06', 'assinatura'),
+(5, 'Treinamento sobre boas práticas de segurança', 600.00, '2026-05-07', 'treinamento'),
+(2, 'Suporte técnico emergencial', 300.00, '2026-05-08', 'serviço'),
+(3, 'Backup seguro em nuvem', 250.00, '2026-05-09', 'assinatura');
+
+-- Verificação dos dados
+SELECT * FROM clientes;
+SELECT * FROM transacoes;
